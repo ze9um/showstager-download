@@ -29,12 +29,11 @@
 <main id="top">
   <section class="hero">
     <h1>공연 큐시트를 만들고<br> 그대로 진행하는 맥&nbsp;앱</h1>
-    <p class="lead">GO를 누르면 큐에 넣은 소리, 영상, 자막이 나갑니다. 스태프는 휴대폰으로 자기 큐를 봅니다.</p>
+    <p class="lead">대본이나 가사 줄에 큐를 답니다. GO를 누르면 큐에 넣은 소리, 영상, 자막이 나갑니다.</p>
     <div class="start"><a class="get" href="https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg">맥용 내려받기</a><p class="small"><span id="version"></span>무료. macOS 15 이상, Apple 실리콘(M1 이후)<span id="other" hidden>. 윈도우용은 준비 중</span></p></div>
     <figure>
       <img class="desk" src="kind-concert.webp" width="2000" height="1333" alt="콘서트를 진행 중인 큐시트. 지금 큐는 빨강, 다음 큐는 초록 테두리다" fetchpriority="high">
-      <img class="hand" src="phone.webp" width="780" height="1560" alt="같은 순간 자막 담당자의 휴대폰. 지금 자막과 스탠바이 중인 다음 큐가 보인다">
-      <figcaption>큐 8 진행 중. 왼쪽은 콘솔 PC, 오른쪽은 자막 담당자의 휴대폰</figcaption>
+      <figcaption>진행 중인 콘서트. 지금 큐는 빨강, 다음 큐는 초록</figcaption>
     </figure>
   </section>
 
@@ -51,15 +50,7 @@
     <h2>기능</h2>
     <article>
       <div><h3>큐시트</h3><p>대본이나 가사 줄에 큐를 답니다. 엑셀과 한글의 표를 붙여넣을 수 있고, 소리와 영상 파일은 큐에 끌어다 놓습니다.</p></div>
-      <img src="sheet.webp" width="1800" height="884" loading="lazy" alt="연극 큐시트. 대사 줄 아래에 신호, 음악, 배경 소리, 효과음 트랙이 있다">
-    </article>
-    <article>
-      <div><h3>무대 그림</h3><p>장치, 동선, 조명, 카메라를 큐마다 그립니다. 장치가 바뀌는 큐에서는 무대 담당 휴대폰에 들일 것과 뺄 것이 나옵니다.</p></div>
-      <img src="stage.webp" width="2000" height="1051" loading="lazy" alt="콘서트 후렴 큐의 무대 그림. 다섯 멤버의 이동이 화살표로 그려져 있다">
-    </article>
-    <article>
-      <div><h3>스태프 휴대폰</h3><p>QR을 찍으면 브라우저에 자기 큐가 나옵니다. 준비 완료를 알리거나 PD를 부를 수 있습니다. PD 휴대폰에서는 분야별 할 일을 보고 GO도 누릅니다.</p></div>
-      <div class="phones"><img src="phone-crew.webp" width="780" height="1560" loading="lazy" alt="무대 담당자의 휴대폰. 배경막 올리기 큐가 나와 있다"><img src="phone-pd.webp" width="780" height="1560" loading="lazy" alt="PD의 휴대폰. 다음 큐에서 분야마다 할 일과 GO 단추가 있다"></div>
+      <img src="sheet.webp" width="1800" height="1101" loading="lazy" alt="연극 큐시트. 대사 줄 아래에 신호, 음악, 배경 소리, 효과음 트랙이 있다">
     </article>
     <article class="wide">
       <div><h3>송출</h3><p>영상과 자막을 겹쳐 모니터와 프로젝터로 내보냅니다. 효과음은 숫자 키로 냅니다. 소리 끄기와 영상 끄기 단추가 따로 있습니다.</p></div>
@@ -72,7 +63,7 @@
     <dl>
       <div><dt>학교 축제, 발표회</dt><dd>순서를 적고 파일을 넣은 뒤 「연습」으로 돌려 봅니다. 앱 안의 매뉴얼 「첫 공연 만들기」에 순서가 있습니다.</dd></div>
       <div><dt>극단, 예배 팀</dt><dd>지난 공연의 순서를 가져오고, 반복하는 곡과 순서는 세트로 저장합니다. 연습에서 잰 시간을 큐 길이로 씁니다.</dd></div>
-      <div><dt>콘서트, 뮤지컬, 방송</dt><dd>쓰던 QLab에 큐 번호를 보냅니다. 분야별 담당자를 정하면 휴대폰에 맡은 큐만 나옵니다.</dd></div>
+      <div><dt>콘서트, 뮤지컬, 방송</dt><dd>쓰던 QLab에 큐 번호를 보냅니다. 분야마다 트랙을 두고 안 보는 트랙은 접습니다.</dd></div>
     </dl>
   </section>
 
@@ -82,7 +73,6 @@
       <div><dt>모니터</dt><dd>8대까지. 모니터마다 영상 3겹과 자막</dd></div>
       <div><dt>효과음 판</dt><dd>공연마다 100개까지</dd></div>
       <div><dt>연동</dt><dd>QLab</dd></div>
-      <div><dt>휴대폰</dt><dd>앱 설치 없음. 같은 Wi-Fi에서 접속하고 인터넷은 필요 없음</dd></div>
       <div><dt>공연 자료</dt><dd>이 맥에만 저장. 암호를 건 파일로 옮길 수 있음</dd></div>
       <div><dt>밖으로 보내는 것</dt><dd>「AI로 대본 변환」에 넣은 대본과 직접 보낸 버그 신고</dd></div>
       <div><dt>가격</dt><dd>정식 버전 전까지 무료. 회원 가입 없음</dd></div>

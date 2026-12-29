@@ -25,11 +25,9 @@ a { color: inherit }
 .start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px }
 .start .get { padding: 14px 24px; background: var(--go); font-size: 17px }
 .start .get:hover { background: #187533 }
-/* 콘솔 PC 화면과 휴대폰. GO 단추가 가려지지 않게 나란히 둔다 */
-.hero figure { display: grid; grid-template-columns: minmax(0, 1fr) 22%; gap: 14px 24px; align-items: end; margin-top: clamp(40px, 4.6vw, 64px) }
+.hero figure { display: grid; gap: 14px; margin-top: clamp(40px, 4.6vw, 64px) }
 .desk { width: 100%; border-radius: 10px }
-.hand, .phones img { width: 100%; border: 5px solid #1a1a1a; border-radius: 26px; background: #000 }
-figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--sub) }
+figcaption { font-size: 14px; color: var(--sub) }
 
 .kinds, .can { padding: var(--gap) var(--side) 0 }
 .keys { display: flex; gap: 32px; margin-top: 20px; border-bottom: 1px solid var(--line) }
@@ -51,7 +49,6 @@ figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--sub) }
 .can .wide { grid-template-columns: minmax(0, 1fr) }
 .can .wide > div { display: grid; grid-template-columns: var(--col); gap: 8px 56px }
 .can .wide p { margin-top: 1px; max-width: 44em }
-.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: 28px }
 
 .facts { padding: 56px 0; margin: 0 var(--side); border-top: 1px solid var(--line) }
 .facts dl > div { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr); gap: 4px 32px; padding: 14px 0; border-bottom: 1px solid var(--line) }
@@ -77,15 +74,10 @@ footer span:last-child { margin-left: auto }
   .nav { gap: 18px }
   .nav nav { visibility: hidden }
   .nav nav a, h1 br { display: none }
-  .hero figure { grid-template-columns: minmax(0, 1fr) }
   /* 작은 화면에서는 줄이지 않고 큐시트가 읽히는 곳만 보인다 */
-  .hero .desk { grid-area: 1 / 1; height: 400px; object-fit: cover; object-position: 38% 50% }
-  .hand { grid-area: 1 / 1; justify-self: end; width: 42%; margin: 0 -8px -12px 0; border-width: 4px; border-radius: 20px }
-  .hero figcaption { margin-top: 8px }
+  .hero .desk { height: 400px; object-fit: cover; object-position: 38% 50% }
   .screen img { height: 400px; object-fit: cover; object-position: 30% 50% }
   .can .wide img { height: 220px; object-fit: cover; object-position: 100% 50% }
-  .phones { gap: 14px }
-  .phones img { border-width: 4px; border-radius: 20px }
   .facts dl > div { grid-template-columns: minmax(0, 1fr) }
   footer span:last-child { margin-left: 0 }
 }
