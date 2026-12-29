@@ -82,3 +82,4 @@ footer span:last-child { margin-left: auto }
   footer span:last-child { margin-left: 0 }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.facts .get + .small { margin-top: 16px }
