@@ -1,0 +1,113 @@
+/* 앱의 화면에서 가져온 색: 바탕 검정, 회색 키, 초록 GO, 빨강은 지금 고른 것 */
+:root { color-scheme: dark; --bg: #101010; --ink: #f4f4f4; --sub: #b3b3b3; --line: #333; --go: #4cc764; --on: #a3201d; --house: #e9e9ec; --dark: #131313; --side: max(24px, calc((100vw - 1320px) / 2)) }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 72px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; -webkit-font-smoothing: antialiased }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0 }
+h1, h2 { letter-spacing: -.035em; line-height: 1.16; font-weight: 750; text-wrap: balance }
+h1 { font-size: clamp(40px, 6.1vw, 88px); line-height: 1.08 }
+h2 { font-size: clamp(32px, 4.4vw, 60px) }
+h3 { font-size: clamp(22px, 2.1vw, 28px); letter-spacing: -.02em; line-height: 1.35; font-weight: 700 }
+img { display: block; max-width: 100%; height: auto }
+a { color: inherit }
+:focus-visible { outline: 3px solid #8ab8ff; outline-offset: 3px }
+.small { font-size: 14px; line-height: 1.6; color: var(--sub) }
+
+.nav { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px var(--side); background: rgb(16 16 16 / .92) }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap }
+.nav nav { display: flex; gap: 28px; font-size: 15px }
+.nav nav a { padding: 8px 0; text-decoration: none; color: var(--sub) }
+.nav nav a:hover { color: var(--ink) }
+
+.hero { padding: clamp(36px, 5.5vw, 84px) var(--side) clamp(36px, 4vw, 60px) }
+.start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 12px 72px; margin-top: clamp(24px, 3vw, 40px) }
+.start p { max-width: 40em }
+.start .go { grid-column: 2; grid-row: 1 / 3; align-self: start }
+/* 앱의 GO 단추 */
+.go { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 104px; padding: 18px 28px; border: 6px solid #a6f0ac; border-radius: 12px; background: radial-gradient(circle at 50% 45%, #7bdc85, var(--go) 75%); box-shadow: 0 0 0 1px #0b2a12, 0 5px 0 #0c0c0c, 0 0 34px rgb(76 199 100 / .38); color: #06210c; text-decoration: none; transition: transform .08s }
+.go b { font-size: 26px; font-weight: 750; letter-spacing: -.02em; line-height: 1.3 }
+.go > span { font-size: 15px; font-weight: 600 }
+.go:hover { background: radial-gradient(circle at 50% 45%, #97eb9f, #5ad672 75%) }
+.go:active { transform: translateY(3px) }
+
+.kinds { padding: 0 var(--side) clamp(64px, 8vw, 120px) }
+.keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px }
+/* 앱의 효과음 판과 같은 키. 고른 것은 빨강(지금) */
+.keys button { min-height: 60px; padding: 6px 8px; border: 4px solid #a9a9b2; border-radius: 9px; background: #c3c3cb; box-shadow: 0 3px 0 #070707; color: #141414; font-family: inherit; font-size: 17px; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; cursor: pointer; white-space: nowrap }
+.keys button:hover { background: #d6d6dd }
+.keys button[aria-selected=true] { border-color: #f08a80; background: var(--on); color: #fff; box-shadow: 0 3px 0 #070707, 0 0 24px rgb(224 70 60 / .45) }
+.screen { margin-top: 22px }
+.say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 48px; align-items: start; padding: 10px 0 24px; min-height: 116px }
+.say h2 { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.3; letter-spacing: -.025em }
+.say p, .say ul { font-size: 16px; line-height: 1.65; color: #d6d6d6 }
+.say ul { padding-left: 1.1em }
+.screen img { width: 100%; border: 1px solid var(--line); border-radius: 12px; view-transition-name: shot }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .22s }
+
+.can { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) clamp(28px, 4vw, 56px); padding: clamp(64px, 8vw, 120px) var(--side); border-top: 1px solid var(--line) }
+.can h2, .can .wide, .can dl { grid-column: 1 / -1 }
+.can .most { grid-column: span 2 }
+.can article { display: flex; flex-direction: column; gap: 22px }
+.can article p { margin-top: 8px; color: #cfcfcf; max-width: 38em }
+.can article img { width: 100%; border-radius: 12px; border: 1px solid var(--line) }
+.can .wide > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 48px }
+.can .wide p { margin-top: 0 }
+.can article:not(.wide) img { height: clamp(360px, 40vw, 575px); object-fit: cover }
+.can .phone { object-position: 50% 0; background: #000 }
+.can dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 40px; padding-top: 28px; border-top: 1px solid var(--line) }
+.can dt { font-weight: 700; font-size: 18px }
+.can dd { margin-top: 4px; font-size: 16px; color: #cfcfcf }
+
+/* 객석 등이 켜진 부분 */
+.who { padding: clamp(64px, 8vw, 120px) var(--side); background: var(--house); color: var(--dark); color-scheme: light }
+.who h2 { margin-bottom: clamp(36px, 5vw, 72px) }
+.who article { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.6fr); gap: 8px 48px; align-items: baseline; padding: 30px 0; border-top: 2px solid var(--dark) }
+.who h3 { font-size: clamp(26px, 2.8vw, 38px); letter-spacing: -.03em; line-height: 1.25 }
+.who .for { font-weight: 650 }
+
+.free { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px 72px; align-items: end; padding: clamp(64px, 8vw, 112px) var(--side); background: var(--go); color: #06210c }
+.free p { font-size: 18px; font-weight: 550 }
+
+.install { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 36px 40px; padding: clamp(64px, 8vw, 120px) var(--side) }
+.install > * { grid-column: 1 / -1 }
+.install ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; padding: 0; list-style: none; counter-reset: n }
+.install li b { display: block; margin-bottom: 6px; font-size: 22px; letter-spacing: -.02em }
+.install ol li { counter-increment: n; color: #cfcfcf }
+.install ol b { color: var(--ink) }
+.install ol b::before { content: counter(n) ". " }
+.note { padding-top: 28px; border-top: 1px solid var(--line) }
+.install .note { grid-column: 1 / 8 }
+.install .go { grid-column: 8 / -1; align-self: end }
+.note ul { margin-top: 10px; padding-left: 1.1em; color: #cfcfcf }
+.note li + li { margin-top: 8px }
+
+footer { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 28px var(--side) 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--sub) }
+footer span:last-child { margin-left: auto }
+
+@media (max-width: 1000px) {
+  .start, .free { grid-template-columns: minmax(0, 1fr) }
+  .start .go { grid-column: 1; grid-row: auto; margin-top: 8px }
+  .keys { display: flex; overflow-x: auto; margin: 0 calc(-1 * var(--side)); padding: 4px var(--side) 12px; scrollbar-width: none }
+  .keys button { flex: none; padding: 6px 18px }
+  .say { grid-template-columns: minmax(0, 1fr); padding-top: 4px }
+  .can dl { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .who article { grid-template-columns: minmax(0, 1fr) }
+  .install .note, .install .go { grid-column: 1 / -1 }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px }
+  .nav nav a:not(:last-child) { display: none }
+  .can, .install { grid-template-columns: minmax(0, 1fr) }
+  .can .most, .install .note, .install .go { grid-column: 1 }
+  .can article:not(.wide) img { height: auto; max-height: 560px }
+  .can .most img { height: 280px !important }
+  .can .wide > div, .can dl, .install ol { grid-template-columns: minmax(0, 1fr) }
+  /* 작은 화면에서는 줄이지 않고 큐시트가 읽히는 곳만 보인다 */
+  .screen img { height: 440px; object-fit: cover; object-position: 26% 50% }
+  .say { min-height: 250px; align-content: start }
+  h1 br { display: none }
+  .can .wide img { height: 260px; object-fit: cover; object-position: 30% 50% }
+  .can .wide:last-of-type img { object-position: 100% 50% }
+  footer span:last-child { margin-left: 0 }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
