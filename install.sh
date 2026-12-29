@@ -46,7 +46,7 @@ KEY
   /usr/bin/ditto -x -k "$TMP/app.zip" "$TMP/new"
   /usr/bin/codesign --verify --deep "$TMP/new/Show Stager.app" ||
     die "앱이 온전하지 않아 설치하지 않았습니다." "The app is damaged. Nothing was installed."
-  # 옛 판은 새 판이 자리에 들어간 뒤에 지운다
+  # 이전 버전은 새 버전이 자리에 들어간 뒤에 지운다
   if [ -e "$app" ]; then mv "$app" "$TMP/old.app"; fi
   if ! /usr/bin/ditto "$TMP/new/Show Stager.app" "$app"; then
     rm -rf "$app"
