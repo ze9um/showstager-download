@@ -83,17 +83,29 @@
   <section class="facts" id="install">
     <h2>Install</h2>
     <div>
-      <p>Open Terminal, paste this line and press Enter. It downloads the app, checks its signature, puts it in Applications and opens it.</p>
-      <pre class="cmd"><code>curl -fsSL https://ze9um.github.io/showstager-download/install.sh | bash</code></pre>
-      <p>You can also install from the file.</p>
-      <ol>
-        <li>Open the file, drag Show Stager onto Applications, then open it.</li>
-        <li>If macOS says it was not opened, press Done. Neither that window nor the right-click menu has a button to open it.</li>
-        <li>Open System Settings &gt; Privacy &amp; Security, scroll down to Security and press Open Anyway.</li>
-      </ol>
-      <p class="small">macOS blocks the file the first time, because the app is not registered with Apple yet.</p>
-      <p class="small">Before 1.0, screens and features may change. Bring a paper cue sheet to a real show.</p>
+      <p>The app is not registered with Apple yet, so macOS blocks it the first time. Allow it once as shown here, and it opens normally from then on.</p>
       <a class="get" href="https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg">Download for Mac</a>
+      <ol class="steps">
+        <li>
+          <div><h3>Put it in Applications</h3><p>Open the downloaded file and drag Show Stager onto Applications.</p></div>
+          <div class="pic pic-drag" aria-hidden="true"><span><img src="../logo.svg" alt="" width="52" height="52">Show Stager</span><i></i><span><b></b>Applications</span></div>
+        </li>
+        <li>
+          <div><h3>Open it once, then press Done</h3><p>Open Show Stager from your Applications folder. When this window appears, press Done. Don’t press Move to Trash.</p></div>
+          <div class="pic pic-no" aria-hidden="true"><div><img src="../logo.svg" alt="" width="36" height="36"><strong>“Show Stager” Not Opened</strong><span>Move to Trash</span><span class="hit">Done</span></div></div>
+        </li>
+        <li>
+          <div><h3>Press Open Anyway in System Settings</h3><p>In System Settings &gt; Privacy &amp; Security, scroll to the bottom. Press Open Anyway and enter your Mac password. If macOS asks once more, press Open Anyway again.</p><p><a href="x-apple.systempreferences:com.apple.preference.security?Security">Open security settings</a></p></div>
+          <div class="pic pic-set" aria-hidden="true"><strong>Security</strong><div><span>“Show Stager” was blocked to protect your Mac.</span><span class="hit">Open Anyway</span></div></div>
+        </li>
+      </ol>
+      <p class="small">Neither that window nor the right-click menu has a button to open the app. Open Anyway appears only in System Settings, for about an hour after step 2.</p>
+      <details><summary>If Open Anyway is missing or doesn’t work</summary>
+        <p>Try again from step 2. If that doesn’t help, paste this line into the Terminal app and press Enter. It downloads the app, checks its signature, puts it in Applications and opens it.</p>
+        <pre class="cmd"><code>curl -fsSL https://ze9um.github.io/showstager-download/install.sh | bash</code></pre>
+        <p class="small">On a Mac managed by a company or school, an administrator may have turned this off.</p>
+      </details>
+      <p class="small">Before 1.0, screens and features may change. Bring a paper cue sheet to a real show.</p>
       <p class="small">The app includes a bundle of mpv and FFmpeg, distributed under GPL version 3 or later. <a href="https://github.com/ze9um/showstager-download/releases/tag/mpv-0.42.0-source">Get its source code</a></p>
     </div>
   </section>

@@ -38,3 +38,5 @@ keys.onkeydown = e => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (
 show(Math.max(0, KINDS.findIndex(k => `#${k[0]}` === location.hash)));
 if (!/Mac/.test(navigator.platform)) $("#other").hidden = false;
 fetch("https://api.github.com/repos/ze9um/showstager-download/releases/latest").then(r => r.ok ? r.json() : null).then(r => { if (r) $("#version").textContent = `${EN_PAGE ? "Version" : "버전"} ${r.tag_name.replace(/^v/, "").replace(/^(\d+\.\d+\.\d+)\.0$/, "$1")}. `; }).catch(() => {});
+// 받기를 누르면 처음 여는 방법이 보이게 한다. 막힌 뒤에는 앱이 알려 줄 수 없다
+document.querySelectorAll('a[href$=".dmg"]').forEach(a => a.addEventListener("click", () => setTimeout(() => $(".steps").scrollIntoView({ block: "center" }), 300)));
