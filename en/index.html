@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Stager</title>
+<meta name="description" content="A Mac app for building cue sheets and running plays, concerts, services and ceremonies. Free until version 1.0.">
+<meta property="og:title" content="Show Stager">
+<meta property="og:description" content="A Mac app for building cue sheets and running plays, concerts, services and ceremonies. Free until version 1.0.">
+<meta property="og:image" content="https://ze9um.github.io/showstager-download/en/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="ko" href="https://ze9um.github.io/showstager-download/">
+<link rel="alternate" hreflang="en" href="https://ze9um.github.io/showstager-download/en/">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="#top"><img src="../logo.svg" alt="" width="26" height="26">Show Stager</a>
+  <nav aria-label="Contents"><a href="#kinds">Show types</a><a href="#can">Features</a><a href="#spec">Specs</a><a href="#install">Install</a></nav>
+  <a class="lang" href="../" lang="ko" hreflang="ko">한국어</a>
+  <a class="get" href="https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg">Download</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Cue sheets and playback<br> for live shows, on a&nbsp;Mac</h1>
+    <p class="lead">Press GO to play the audio, video and captions in a cue. Crew follow their own cues on their phones.</p>
+    <div class="start"><a class="get" href="https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg">Download for Mac</a><p class="small"><span id="version"></span>Free. macOS 15 or later, Apple silicon (M1 or later)<span id="other" hidden>. Windows version in progress</span>. <strong>The current version is in Korean only. English, shown here, comes in the next version.</strong></p></div>
+    <figure>
+      <img class="desk" src="kind-concert.webp" width="2000" height="1333" alt="Cue sheet of a concert in progress. The current cue is red and the next has a green outline" fetchpriority="high">
+      <img class="hand" src="phone.webp" width="780" height="1560" alt="The caption operator's phone at the same moment, with the current caption and the next cue on standby">
+      <figcaption>Cue 8 running. Console PC on the left, the caption operator's phone on the right</figcaption>
+    </figure>
+  </section>
+
+  <section class="kinds" id="kinds">
+    <h2>Show types</h2>
+    <div class="keys" role="tablist" aria-label="Choose a show type"></div>
+    <div class="screen" role="tabpanel" id="panel" aria-live="polite">
+      <ul></ul>
+      <img src="kind-stage.webp" width="2000" height="1333" loading="lazy" alt="Cue sheet of a play in progress">
+    </div>
+  </section>
+
+  <section class="can" id="can">
+    <h2>Features</h2>
+    <article>
+      <div><h3>Cue sheet</h3><p>Attach cues to lines of a script or lyrics. Paste a table from a spreadsheet, and drag audio and video files onto cues.</p></div>
+      <img src="sheet.webp" width="1800" height="884" loading="lazy" alt="Cue sheet of a play, with cue line, music, ambience and effects tracks under each line of the script">
+    </article>
+    <article>
+      <div><h3>Stage pictures</h3><p>Draw set pieces, blocking, lights and cameras for each cue. When the set changes, stage crew phones list what to bring on and strike.</p></div>
+      <img src="stage.webp" width="2000" height="1051" loading="lazy" alt="Stage picture for the chorus of a concert, with arrows showing where five members move">
+    </article>
+    <article>
+      <div><h3>Crew phones</h3><p>Scan a QR code and your cues open in the browser. Crew can mark themselves ready or page the PD. The PD sees every department and can press GO from a phone.</p></div>
+      <div class="phones"><img src="phone-crew.webp" width="780" height="1560" loading="lazy" alt="A stage hand's phone with the cue to fly the backdrop"><img src="phone-pd.webp" width="780" height="1560" loading="lazy" alt="The PD's phone with each department's work for the next cue and a GO button"></div>
+    </article>
+    <article class="wide">
+      <div><h3>Output</h3><p>Send layered video and captions to monitors and projectors. Play sound effects from the number keys. Audio off and Video off are separate buttons.</p></div>
+      <img src="run.webp" width="2000" height="386" loading="lazy" alt="Lower part of the run screen with sound pads, the music on air and a large GO button">
+    </article>
+  </section>
+
+  <section class="facts">
+    <h2>Examples</h2>
+    <dl>
+      <div><dt>School festivals, recitals</dt><dd>List the running order, add your files and run it in “Rehearsal”. “Your first show” in the built-in manual covers each step.</dd></div>
+      <div><dt>Theatre companies, worship teams</dt><dd>Import sections from your last show and save repeated songs as sets. Use times from rehearsal as cue lengths.</dd></div>
+      <div><dt>Concerts, musicals, broadcasts</dt><dd>Send cue numbers to QLab. Assign departments and each phone shows only its own cues.</dd></div>
+    </dl>
+  </section>
+
+  <section class="facts" id="spec">
+    <h2>Specs</h2>
+    <dl>
+      <div><dt>Monitors</dt><dd>Up to 8, each with 3 video layers and captions</dd></div>
+      <div><dt>Sound pads</dt><dd>Up to 100 per show</dd></div>
+      <div><dt>Works with</dt><dd>QLab</dd></div>
+      <div><dt>Phones</dt><dd>No app to install. Same Wi-Fi, no internet needed</dd></div>
+      <div><dt>Show files</dt><dd>Stored on this Mac. Export as a password-protected file</dd></div>
+      <div><dt>Data sent out</dt><dd>Scripts you convert with AI and bug reports you send</dd></div>
+      <div><dt>Price</dt><dd>Free until version 1.0. No account</dd></div>
+      <div><dt>Languages</dt><dd>Korean. English comes in the next version</dd></div>
+    </dl>
+  </section>
+
+  <section class="facts" id="install">
+    <h2>Install</h2>
+    <div>
+      <ol>
+        <li>Open the file and drag Show Stager onto Applications.</li>
+        <li>Open the app. When macOS says Apple can’t check it, press Done.</li>
+        <li>In System Settings &gt; Privacy &amp; Security, scroll down and press Open Anyway.</li>
+      </ol>
+      <p class="small">This appears once, because the app is not registered with Apple yet.</p>
+      <p class="small">Before 1.0, screens and features may change. Bring a paper cue sheet to a real show.</p>
+      <a class="get" href="https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg">Download for Mac</a>
+    </div>
+  </section>
+</main>
+
+<footer><span>Show Stager</span><a href="https://github.com/ze9um/showstager-download/releases">Release notes</a><span>Shows and names on these screens are made up</span></footer>
+<script src="../site.js"></script>
+</body>
+</html>
