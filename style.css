@@ -83,3 +83,4 @@ footer span:last-child { margin-left: auto }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 .facts .get + .small { margin-top: 16px }
+.cmd { margin: 10px 0 14px; padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: rgb(127 127 127 / .14); font-size: 13px; line-height: 1.5; user-select: all }

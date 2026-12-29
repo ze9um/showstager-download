@@ -83,12 +83,15 @@
   <section class="facts" id="install">
     <h2>Install</h2>
     <div>
+      <p>Open Terminal, paste this line and press Enter. It downloads the app, checks its signature, puts it in Applications and opens it.</p>
+      <pre class="cmd"><code>curl -fsSL https://ze9um.github.io/showstager-download/install.sh | bash</code></pre>
+      <p>You can also install from the file.</p>
       <ol>
-        <li>Open the file and drag Show Stager onto Applications.</li>
-        <li>Open the app. When macOS says Apple can’t check it, press Done.</li>
-        <li>In System Settings &gt; Privacy &amp; Security, scroll down and press Open Anyway.</li>
+        <li>Open the file, drag Show Stager onto Applications, then open it.</li>
+        <li>If macOS says it was not opened, press Done. Neither that window nor the right-click menu has a button to open it.</li>
+        <li>Open System Settings &gt; Privacy &amp; Security, scroll down to Security and press Open Anyway.</li>
       </ol>
-      <p class="small">This appears once, because the app is not registered with Apple yet.</p>
+      <p class="small">macOS blocks the file the first time, because the app is not registered with Apple yet.</p>
       <p class="small">Before 1.0, screens and features may change. Bring a paper cue sheet to a real show.</p>
       <a class="get" href="https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg">Download for Mac</a>
       <p class="small">The app includes a bundle of mpv and FFmpeg, distributed under GPL version 3 or later. <a href="https://github.com/ze9um/showstager-download/releases/tag/mpv-0.42.0-source">Get its source code</a></p>
