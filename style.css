@@ -15,8 +15,11 @@ a { color: inherit }
 .nav a { text-decoration: none; white-space: nowrap }
 .mark { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px }
 .nav nav { display: flex; gap: 28px; margin-right: auto; padding-left: 12px }
-.nav nav a, .lang { padding: 10px 0; color: var(--sub) }
-.nav nav a:hover, .lang:hover { color: var(--ink) }
+.nav nav a, .lang, .star { padding: 10px 0; color: var(--sub) }
+.nav nav a:hover, .lang:hover, .star:hover { color: var(--ink) }
+.star { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: 24px; min-height: 44px }
+.star svg { flex: none }
+.star b { font-weight: 600; font-variant-numeric: tabular-nums }
 .get { display: inline-block; padding: 8px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap }
 .get:hover { background: #333 }
 
@@ -40,8 +43,6 @@ figcaption { font-size: 14px; color: var(--sub) }
 .screen li { padding: 12px 0; border-bottom: 1px solid var(--line) }
 .screen li:first-child { padding-top: 0 }
 .screen img, .can article > img { width: 100%; border-radius: 8px }
-.screen img { view-transition-name: shot }
-::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s }
 
 .can > h2 { margin-bottom: 24px }
 .can article { padding: 36px 0; border-top: 1px solid var(--line) }
@@ -71,9 +72,7 @@ footer span:last-child { margin-left: auto }
 }
 @media (max-width: 700px) {
   body { font-size: 16px }
-  .nav { gap: 18px }
-  .nav nav { visibility: hidden }
-  .nav nav a, h1 br { display: none }
+  h1 br { display: none }
   /* 작은 화면에서는 줄이지 않고 큐시트가 읽히는 곳만 보인다 */
   .hero .desk { height: 400px; object-fit: cover; object-position: 38% 50% }
   .screen img { height: 400px; object-fit: cover; object-position: 30% 50% }
@@ -106,3 +105,8 @@ summary { font-weight: 600; cursor: pointer }
 details p { margin-top: 12px }
 .cmd { margin: 10px 0 14px; padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: var(--soft); font-size: 13px; line-height: 1.5; user-select: all }
 @media (max-width: 700px) { .steps li { grid-template-columns: minmax(0, 1fr) } }
+.nav > a, .mark img { flex: none }
+@media (max-width: 960px) { .star span { display: none } }
+@media (max-width: 840px) { .star b { display: none } .nav, .nav nav { gap: 16px } .nav nav { padding-left: 0 } }
+@media (max-width: 700px) { .nav { gap: 14px } .nav nav { display: none } .nav .mark { margin-right: auto } }
+@media (max-width: 400px) { .nav .mark { font-size: 0; gap: 0 } }

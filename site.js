@@ -20,23 +20,25 @@ const EN = [
 ];
 const EN_PAGE = document.documentElement.lang === "en", KINDS = EN_PAGE ? EN : KO;
 const $ = s => document.querySelector(s), keys = $(".keys"), list = $(".screen ul"), shot = $(".screen img");
+const got = new Map();
+const picture = id => { if (!got.has(id)) { const im = new Image(), src = `kind-${id}.webp`; im.src = src; got.set(id, im.decode().catch(() => {}).then(() => src)); got.get(id).im = im; } return got.get(id); };
 function show(i, moved) {
   const [id, , items, alt] = KINDS[i];
   [...keys.children].forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; });
-  const put = () => {
-    list.replaceChildren(...items.map(t => Object.assign(document.createElement("li"), { textContent: t })));
-    shot.src = `kind-${id}.webp`; shot.alt = alt; $("#panel").setAttribute("aria-labelledby", `key-${id}`);
-  };
-  if (!moved) return put();
-  history.replaceState(null, "", `#${id}`); keys.children[i].scrollIntoView({ block: "nearest", inline: "center" });
-  // 그림을 다 받은 뒤에 바꿔 빈 화면이 보이지 않게 한다
-  const next = new Image(); next.src = `kind-${id}.webp`; const want = shot.dataset.want = id;
-  next.decode().catch(() => {}).then(() => { if (shot.dataset.want !== want) return; document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(put) : put(); });
+  list.replaceChildren(...items.map(t => Object.assign(document.createElement("li"), { textContent: t })));
+  $("#panel").setAttribute("aria-labelledby", `key-${id}`); shot.alt = alt; shot.dataset.want = id;
+  if (moved) { history.replaceState(null, "", `#${id}`); keys.children[i].scrollIntoView({ block: "nearest", inline: "center" }); }
+  // 글은 바로 바꾼다. 그림은 미리 받아 두었으므로 거의 함께 바뀐다
+  picture(id).then(src => { if (shot.dataset.want === id) shot.src = src; });
 }
 keys.append(...KINDS.map(([id, name], i) => { const b = Object.assign(document.createElement("button"), { id: `key-${id}`, type: "button", textContent: name }); b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "panel"); b.onclick = () => show(i, true); return b; }));
 keys.onkeydown = e => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!by) return; e.preventDefault(); const i = (KINDS.findIndex(k => k[0] === document.activeElement.id.slice(4)) + by + KINDS.length) % KINDS.length; show(i, true); keys.children[i].focus(); };
 show(Math.max(0, KINDS.findIndex(k => `#${k[0]}` === location.hash)));
 if (!/Mac/.test(navigator.platform)) $("#other").hidden = false;
 fetch("https://api.github.com/repos/ze9um/showstager-download/releases/latest").then(r => r.ok ? r.json() : null).then(r => { if (r) $("#version").textContent = `${EN_PAGE ? "Version" : "버전"} ${r.tag_name.replace(/^v/, "").replace(/^(\d+\.\d+\.\d+)\.0$/, "$1")}. `; }).catch(() => {});
+// 유형 자리가 가까워지면 나머지 그림을 미리 받는다
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); KINDS.forEach(k => picture(k[0])); } }, { rootMargin: "600px" }).observe(keys);
+// 받은 별의 수. 500개를 넘으면 적는다
+fetch("https://api.github.com/repos/ze9um/showstager-download").then(r => r.ok ? r.json() : null).then(r => { if (r?.stargazers_count > 500) { $("#stars").textContent = r.stargazers_count.toLocaleString(); $("#stars").hidden = false; } }).catch(() => {});
 // 받기를 누르면 처음 여는 방법이 보이게 한다. 막힌 뒤에는 앱이 알려 줄 수 없다
 document.querySelectorAll('a[href$=".dmg"]').forEach(a => a.addEventListener("click", () => setTimeout(() => $(".steps").scrollIntoView({ block: "center" }), 300)));
