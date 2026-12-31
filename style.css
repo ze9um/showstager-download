@@ -14,11 +14,16 @@ a { color: inherit; text-underline-offset: .22em }
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--low), var(--rim) 35%), 0 0 0 1px var(--rim), 0 3px 0 1px var(--rim) }
 .key:hover { filter: brightness(1.07) }
 .key:active { transform: translateY(2px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--low), var(--rim) 35%), 0 0 0 1px var(--rim), 0 1px 0 1px var(--rim) }
+.send, .only, .addr, .zoom { display: none } button.key { font-family: inherit; cursor: pointer }
+/* 휴대폰과 태블릿(head 에서 정한다): 맥 앱은 받을 수 없으니 내려받기 대신 링크 보내기 */
+.hand .get { display: none } .hand .send { display: inline-block } .hand .only { display: inline; color: var(--sub); font-size: 16px } .addr { width: 100%; user-select: all; overflow-wrap: anywhere }
+.hand .on-mac { display: block; margin-top: 14px; color: var(--ink); font-size: 18px; font-weight: 650 } .hand a[href^="x-apple"] { display: none } .hand td a[href$=".dmg"] { pointer-events: none; text-decoration: none }
+.foot-send { display: contents }
 .key-go { --face: oklch(.82 .2 147); --edge: oklch(.92 .12 147); --low: oklch(.66 .16 147) }
 
 /* 앞쪽은 어두운 무대, 뒤쪽(.light)은 밝은 격자 */
-:root { --bg: #0c0d0f; --up: #17181b; --card: #1e1e1e; --ink: #f3f3f5; --text: #c3c4ca; --sub: #9a9ba3; --line: #303136; --side: max(20px, calc((100vw - clamp(1200px, 78vw, 1520px)) / 2)); --gap: clamp(96px, 11vw, 176px) }
-.light { --bg: #f5f5f6; --ink: #131416; --text: #3d3f45; --sub: #5f616a; --line: #d3d4d8; background: var(--bg); color: var(--ink) }
+:root { --bg: #0c0d0f; --up: #17181b; --card: #1e1e1e; --ink: #f3f3f5; --text: #d6d7dc; --sub: #b3b4bc; --line: #303136; --side: max(20px, calc((100vw - clamp(1200px, 78vw, 1520px)) / 2)); --gap: clamp(96px, 11vw, 176px) }
+.light { --bg: #f5f5f6; --ink: #131416; --text: #35373d; --sub: #54565e; --line: #d3d4d8; background: var(--bg); color: var(--ink) }
 body { background: var(--bg); color: var(--ink) }
 :where(h1, h2, h3, h4) { font-weight: 680; letter-spacing: -.025em }
 section { padding: 0 var(--side); overflow-x: clip }
@@ -38,7 +43,7 @@ h2 { font-size: clamp(30px, 3.4vw, 50px); line-height: 1.2; letter-spacing: -.03
 .mark { display: flex; align-items: center; gap: 10px; font-weight: 680; font-size: 17px }
 .nav .key { padding: 4px 13px; font-size: 14px }
 
-/* 첫 화면: 콘솔이 주인공. 송출 화면은 뒤, 휴대폰은 콘솔의 오른쪽 위에 겹치고 아래 줄(GO, 일시정지, 처음으로)은 비운다 */
+/* 첫 화면: 콘솔이 주인공. 송출 화면은 뒤, 휴대폰 한 대는 콘솔의 오른쪽 바깥에 걸친다 */
 .hero { padding-top: 44px; overflow: clip }
 .say { position: relative; z-index: 3; width: 53% }
 h1 { font-size: clamp(34px, 4.6vw, 74px); line-height: 1.16; letter-spacing: -.04em }
@@ -48,7 +53,7 @@ h1 { font-size: clamp(34px, 4.6vw, 74px); line-height: 1.16; letter-spacing: -.0
 .big { padding: 12px 26px; font-size: 19px }
 .note { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 18px; color: var(--sub); font-size: 15px; line-height: 1.7 }
 .note a { color: var(--ink) }
-.stage { position: relative; width: 100%; margin-top: 30px; padding-right: 22% }
+.stage { position: relative; width: 100%; margin-top: 30px; padding-right: 11% }
 .stage figure img { width: 100% }
 .wall { position: absolute; right: calc(var(--side) * -1); bottom: calc(100% - 14px); width: calc(46.5% + var(--side)); border: 5px solid #1d1e21; border-right: 0; background: #000 }
 .desk { padding: 8px 8px 16px; border: 1px solid #3c3d43; border-radius: 13px; background: #242529; overflow: hidden; box-shadow: 0 -1px 0 #55565d inset, 0 34px 60px -12px #000 }
@@ -56,9 +61,8 @@ h1 { font-size: clamp(34px, 4.6vw, 74px); line-height: 1.16; letter-spacing: -.0
 .stage .desk { position: relative; z-index: 2 }
 .ph { padding: 6px; border: 1px solid #4c4d54; border-radius: 30px; background: #1e1e1e; box-shadow: 0 0 0 5px #050506 inset, 0 26px 44px -8px #000 }
 .ph img { width: 100%; padding: 5px 2px; border-radius: 24px }
-.stage .ph { position: absolute; z-index: 3; width: 19% }
-.stage .pd { right: 15.6%; bottom: 17% }
-.stage .st { right: max(-2.4%, -18px); bottom: 5% }
+.stage .ph { position: absolute; z-index: 3; right: 0; bottom: 15%; width: 14% }
+.nm { display: none }
 .cap { max-width: 56em; margin-top: 34px; color: var(--sub); font-size: 15px; line-height: 1.7 }
 .cap b { font-weight: 650 } .air { color: oklch(.81 .11 26) } .nx { color: oklch(.81 .09 152) }
 
@@ -84,10 +88,10 @@ th, td { vertical-align: top }
 .about dl { display: grid; gap: 16px; margin-top: 30px }
 .about dt { font-weight: 650 }
 .about dd { color: var(--sub); font-size: 16px; text-wrap: pretty }
-/* 큐시트는 지금과 다음 둘레만 크게. 휴대폰은 뒤 큐 위에, 짚은 곳은 아래 왼쪽에 */
+/* 큐시트는 지금과 다음 둘레만 크게. 짚은 곳은 아래 왼쪽에. 휴대폰은 꼭 필요한 유형(.with)에만 */
 .duo { position: relative; padding-bottom: 96px }
-.duo .desk { padding: 8px 8px 9px; margin-right: 4.5% }
-.duo .ph { position: absolute; right: -20px; bottom: 0; width: 25% }
+.duo .desk { padding: 8px 8px 9px } .with .desk { margin-right: 9% }
+.duo .ph { position: absolute; right: 0; bottom: 0; width: 18% }
 .point { position: absolute; left: -28px; bottom: 0; width: fit-content; max-width: 69%; padding: 10px; border: 1px solid #55565d; border-radius: 12px; background: #2b2c31; box-shadow: 0 26px 44px -8px #000 }
 .point img { width: auto; max-height: 148px; border-radius: 5px }
 .point figcaption { padding: 8px 4px 0; color: var(--text); font-size: 15px; line-height: 1.4 }
@@ -95,13 +99,12 @@ th, td { vertical-align: top }
 .wire { margin: 80px calc(var(--side) * -1) 0; padding: 60px var(--side) 68px; background: var(--up) }
 .wire h4 { font-size: 26px; letter-spacing: -.03em }
 .gear { width: 100%; margin-top: 34px }
-.narrow { display: none }
 .gear text { fill: var(--ink); font-size: 15px; letter-spacing: -.01em }
-.gear .nm, .gear .sm { fill: #a9aab1; font-size: 14px }
+.gear .nm, .gear .sm { display: inline; fill: var(--sub); font-size: 15px }
 .gear .wt { font-weight: 650; font-size: 16px }
 .gear .q { font-size: 30px; font-weight: 700 }
 .gear .gt { fill: #101112; font-size: 18px; font-weight: 750 }
-.gear .st { fill: #07130b; font-size: 14px; font-weight: 680 }
+.gear .st { fill: #07130b; font-size: 15px; font-weight: 680 }
 .body { fill: #2b2c31; stroke: #5a5b63 } .glass { fill: #0b0c0e } .seam { stroke: #000; stroke-opacity: .35 } .hole { fill: #0e0f11; stroke: #45464d } .ln { stroke: #606169; stroke-width: 1.5 } .knob { fill: #8d8e97 } .fader { fill: #d4d5db }
 .try { stroke-dasharray: 5 4; stroke: #a5a6ae }
 .rim { fill: #050505 } .cap { stroke: none } svg .cap { fill: oklch(.66 .16 147) } .face { fill: oklch(.82 .2 147) }
@@ -115,7 +118,7 @@ th, td { vertical-align: top }
 @keyframes run { 0% { stroke-dashoffset: 9; opacity: 1 } 22% { stroke-dashoffset: -100; opacity: 1 } 22.1%, 100% { stroke-dashoffset: -100; opacity: 0 } }
 .dot circle { fill: #f0f0f2 } .dot text { fill: #111; font-weight: 700; font-size: 15px }
 .hem { fill: none; stroke: #000; stroke-width: 6 } .beam { fill: #fff; fill-opacity: .05 } .leg { fill: none; stroke: #5a5b63; stroke-width: 3; stroke-linecap: round } .cap2 { fill: #44454c } .hit { fill: #e4e4e8 } .onair { fill: var(--air) }
-.gear .kd { fill: #111; font-size: 14px; font-weight: 700 } .gear .say { font-size: 21px; font-weight: 620; paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; stroke-opacity: .7 }
+.gear .kd { fill: #111; font-size: 15px; font-weight: 700 } .gear .say { font-size: 21px; font-weight: 620; paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; stroke-opacity: .7 }
 .c-mac { stroke-width: 1.6; stroke-dasharray: 7 5 }
 .press { animation: press 10s linear infinite }
 @keyframes press { 0%, 25% { fill: oklch(.82 .2 147) } 26%, 31% { fill: oklch(.95 .1 147) } 34%, 100% { fill: oklch(.82 .2 147) } }
@@ -128,6 +131,7 @@ th, td { vertical-align: top }
 .flow li { position: relative; padding-left: 40px; color: var(--text); font-size: 16px; line-height: 1.6; text-wrap: pretty; counter-increment: f }
 .flow li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: #f0f0f2; color: #111; font-size: 15px; font-weight: 700; line-height: 26px; text-align: center }
 .flow b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 19px; line-height: 1.5; font-weight: 680; letter-spacing: -.025em }
+.hop { display: none }
 
 /* 기능: 화면을 크게 잘라 핵심만 */
 .feat { padding-bottom: var(--gap) }
@@ -183,7 +187,9 @@ summary { font-weight: 650; cursor: pointer } details p { margin-top: 12px }
 .cmd { margin: 12px 0 14px; padding: 14px 16px; overflow-x: auto; border-radius: 8px; background: #e6e7ea; font-size: 14px; line-height: 1.5; user-select: all }
 .faq { padding-bottom: clamp(96px, 10vw, 160px) }
 .faq h2 { position: sticky; top: 100px; font-size: clamp(34px, 4.4vw, 68px) }
-.qa > div { padding: 26px 0; border-top: 1px solid var(--line) } .qa > div:first-child { padding-top: 4px; border: 0 }
+.qa > details { padding: 26px 0; border-top: 1px solid var(--line) } .qa > details:first-child { padding-top: 4px; border: 0 }
+.qa summary { display: flex; justify-content: space-between; gap: 16px; list-style: none } .qa summary::-webkit-details-marker { display: none }
+.qa summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 8px 4px 0 0; border: solid var(--sub); border-width: 0 2px 2px 0; transform: rotate(45deg) } .qa [open] summary::after { margin-top: 13px; transform: rotate(225deg) }
 .qa h3 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4 }
 .qa p { max-width: 42em; margin-top: 8px; color: var(--text); text-wrap: pretty }
 
@@ -204,33 +210,54 @@ footer p a:hover { color: #fff } footer p span { margin-left: auto }
   .steps { gap: 24px } .pic { padding: 14px } .pic-drag { gap: 10px } .pic-drag span { width: 74px } .pic-set p { flex-wrap: wrap } .pic-no > div { width: 100% }
   .point { left: 0 }
 }
-/* 연결 그림의 글이 작아지는 폭부터는 세로로 놓은 그림 */
-@media (max-width: 960px) {
-  .wide { display: none } .narrow { display: block; max-width: 460px } .gear { margin-top: 22px }
-  .gear text, .gear .nm, .gear .sm { font-size: 13px } .gear .wt { font-size: 16px } .gear .q { font-size: 28px } .dot text { font-size: 14px }
+/* 연결 그림의 글이 14px보다 작아지는 폭부터는 그림 대신 한 줄기 목록. 줄기는 번호에서 다음 번호까지, 가지는 줄기에서 상자까지 잇는다 */
+@media (max-width: 1199px) {
+  .wide, .kindof { display: none }
+  .flow { display: block; max-width: 680px; margin-top: 28px }
+  .flow li { padding: 0 0 28px 44px } .flow > li:last-child { padding-bottom: 0 }
+  .flow > li::after { content: ""; position: absolute; left: 12px; top: 27px; bottom: -1px; width: 2px; background: #7b7c85 }
+  .flow > li:last-child:not(:has(.hop))::after { display: none }
+  .hop { display: block; margin-top: 12px; border: 1px solid #5a5b63; background: #222327 }
+  .flow .hop li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 10px 14px; line-height: 1.45; counter-increment: none }
+  .hop li + li { border-top: 1px solid #3c3d43 }
+  .flow .hop li::before { content: ""; left: -32px; top: 21px; width: 32px; height: 2px; border-radius: 0; background: #7b7c85 }
+  .flow .hop b { margin: 0; font-size: 16px; line-height: inherit; letter-spacing: -.015em } .hop span { grid-row: 2; grid-column: 1 / 3; color: var(--sub); font-size: 15px } .hop i { color: var(--sub); font-size: 14px; font-style: normal; line-height: 23px }
+  /* 마지막 가지 아래로는 줄기가 없다 */
+  .flow > li:last-child .hop li:last-child::after { content: ""; position: absolute; left: -34px; top: 23px; bottom: -2px; width: 6px; z-index: 1; background: var(--up) }
+  /* 콘솔이 아니라 바로 위 장비에 이어진 것 */
+  .flow .hop .via { margin-left: 34px; padding-left: 0; border-top: 0 } .flow .hop .via::before { left: -14px; top: -8px; width: 10px; height: 31px; border: solid #7b7c85; border-width: 0 0 2px 2px; background: none }
 }
 @media (max-width: 860px) { .nav nav { visibility: hidden; width: 0; padding: 0; gap: 0; overflow: hidden } .steps { grid-template-columns: minmax(0, 1fr); gap: 44px } }
-/* 작은 화면: 콘솔은 줄이지 않고 큐가 읽히는 곳만 자른 그림으로 바꾸고 위에서 아래로 놓는다 */
+/* 작은 화면: 콘솔은 줄이지 않고 큐가 읽히는 곳만 자른 그림으로 바꾸고 위에서 아래로 놓는다. 콘솔이 먼저, 휴대폰은 지금과 다음만 */
 @media (max-width: 700px) {
-  body { font-size: 16px } .nav { height: 60px; gap: 16px }
-  .hero { padding-top: 26px } .say { width: auto } h1, :lang(en) h1 { font-size: clamp(29px, 9.1vw, 46px) } .lead { font-size: 17px; margin-top: 14px } .start { margin-top: 20px; gap: 14px 20px }
-  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 0 10px; margin-top: 32px; padding: 0 }
-  .wall { position: static; grid-column: 1 / 3; width: auto; margin: 0 -20px; border-width: 4px 0 }
-  .stage .desk { grid-column: 1 / 3; margin-top: -14px; padding: 6px 6px 0; border-radius: 12px 12px 0 0 } .stage .desk img { border-radius: 6px 6px 0 0 }
-  .stage .ph { position: relative; inset: auto; width: auto; margin-top: -96px } .stage .st { margin-top: -56px } .ph { border-radius: 27px; padding: 5px } .ph img { border-radius: 22px }
-  .stage .pd { margin-left: -12px } .stage .st { margin-right: -12px }
-  .roles thead { position: absolute; clip-path: inset(50%) } .roles tr { display: block; padding: 18px 0; border-top: 1px solid var(--line) }
-  .roles tbody th, .roles td { display: block; width: auto; padding: 0; border: 0 } .roles td { margin-top: 3px } .roles td::before { content: attr(data-h) ": "; color: var(--sub) }
-  .tabs a { padding: 9px 13px }
-  .kind { padding-top: 40px } .about dl { grid-template-columns: minmax(0, 1fr); margin-top: 24px }
-  .duo { display: grid; justify-items: center; padding: 0 } .duo .desk { margin: 0; padding: 6px } .duo picture { display: block }
-  .duo .ph { position: relative; width: 250px; max-width: 78%; margin-top: -40px }
-  .point { position: static; order: -1; justify-self: stretch; width: auto; max-width: none; margin-bottom: 14px; padding: 8px } .point img { width: auto; max-width: 100%; max-height: none }
-  .wire { margin-top: 56px; padding-top: 44px; padding-bottom: 48px }
-  .flow, .four { grid-template-columns: minmax(0, 1fr); gap: 22px }
-  .mosaic { display: block } .m { margin-bottom: 14px } .m figcaption { padding: 22px 20px 18px } .feat h3 { margin-top: 64px }
-  .sheets { gap: 44px; margin-top: 34px } .sheets th { width: 8em; padding-right: 12px }
-  .steps { margin-top: 44px } footer p span { margin-left: 0 }
+  :root { --gap: 76px }
+  body { font-size: 17px } .nav { height: 60px; gap: 16px }
+  .hero { display: flex; flex-direction: column; padding-top: 22px } .say, .stage { display: contents } .lead { order: 2 } .start { order: 3 } .note { order: 4 } .wall { order: 5 } .stage .ph { order: 6 } .hero > .cap { order: 7 } .hero > * { flex: none } h1, :lang(en) h1 { font-size: clamp(29px, 9.1vw, 46px) } .lead { margin-top: 14px } .start { margin-top: 20px; gap: 14px 20px }
+  .nm { display: block; padding: 9px 0 0; color: var(--sub); font-size: 15px; line-height: 1.45 }
+  /* 콘솔 창은 자르지 않고 통째로, 화면 폭을 다 써서 보인다. 누르면 그림이 열려 키워 볼 수 있다 */
+  .hero .desk, .duo .desk { position: relative; order: 1; margin: 18px calc(8px - var(--side)) 0; padding: 0; border: 0; background: none } .duo .desk { margin-top: 0 } .desk img { border-radius: 6px; outline: 1px solid #3c3d43 }
+  .desk .nm { padding: 8px 100px 0 12px } .zoom { display: flex; align-items: flex-end; justify-content: flex-end; position: absolute; inset: 0; padding-right: 12px; color: var(--sub); font-size: 15px; line-height: 1.45 }
+    .desk { overflow: visible; box-shadow: none }
+  .wall { position: static; width: auto; margin: 30px calc(var(--side) * -1); border: 0; background: none } .wall .nm { padding-inline: var(--side) }
+  .stage .ph { margin-top: 24px } .stage .ph, .duo .ph { position: static; width: auto; padding: 0; border: 0; background: none; box-shadow: none } .ph img { padding: 0; border-radius: 10px; width: 64% } .hero .ph img, .hero .ph picture img { width: 64% }
+  .cap { margin-top: 22px }
+  .roles { margin: 24px 0 } .roles thead { position: absolute; clip-path: inset(50%) } .roles tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 15px 0; border-top: 1px solid var(--line) }
+  .roles tbody th, .roles td { width: 100%; padding: 0; border: 0 } .roles tbody th { width: auto; font-size: 19px } .roles th + td { flex: 1; color: var(--sub) } .roles td:last-child { color: var(--sub); font-size: 15px } .roles td:last-child::before { content: attr(data-h) ": " }
+  .tabs { margin-top: 22px } .tabs a { padding: 9px 13px }
+  /* 설명, 콘솔, 짚은 곳, 휴대폰, 쓰는 기능의 차례 */
+  .kind { padding-top: 36px } .show { display: flex; flex-direction: column; align-items: stretch; gap: 0 } .about { display: contents } .about dl { order: 1; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 26px }
+  .duo { display: grid; gap: 22px; margin-top: 22px; padding: 0 } .duo .desk { order: 0 } .duo .ph { order: 1 }
+  .point { position: static; width: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none } .point img { max-height: none } .wide-only { display: none } .point figcaption { padding: 8px 0 0; color: var(--sub) }
+  .wire { margin-top: 44px; padding-top: 36px; padding-bottom: 40px } .wire h4 { font-size: 24px } .flow { margin-top: 22px }
+  .four { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  /* 기능의 그림은 읽히는 것만 */
+  .mosaic { display: block; margin-top: 16px } .m, .m2, .m3 { display: block; border-radius: 0; background: none } .m + .m { margin-top: 20px } .m figcaption { padding: 0 } .m1 { display: flex } .m1 picture { margin-top: 14px } .m2 img, .m3 img, .m4 img { display: none }
+  .feat h3 { margin-top: 52px } .half, .flip { gap: 24px; margin-top: 16px } .half li + li { margin-top: 20px }
+  .strip { margin-top: 16px; padding: 18px 0 16px var(--side) } .strip figcaption { padding-right: var(--side) }
+  .light section { padding-top: 72px } .sheets { gap: 40px; margin: 30px 0 24px } .sheets th { width: 7.4em; padding-right: 12px } .sheets th, .sheets td { font-size: 16px }
+  .steps { margin-top: 36px; gap: 34px } .pic { height: auto; min-height: 150px } .steps h3 { margin-top: 16px }
+  .more { margin-top: 32px } .faq { padding-bottom: 72px } .faq h2 { margin-bottom: 8px } .qa > details, .qa > details:first-child { padding: 17px 0 } .qa h3 { font-size: 18px }
+  footer p span { margin-left: 0 }
 }
-@media (max-width: 420px) { .nav .mark span { position: absolute; clip-path: inset(50%) } }
+@media (max-width: 420px) { :root:not(.hand) .nav .mark span { position: absolute; clip-path: inset(50%) } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important } }

@@ -12,8 +12,6 @@
 
 ![PD 앱. 지금 큐 8 「후렴 앞」, 다음 큐 9 「후렴」 스탠바이, 아래에 GO 9 버튼](https://ze9um.github.io/showstager-download/img/hero-pd.webp)
 
-![조명 담당의 스태프 앱. 다음 큐 9 「후렴」 스탠바이. 조명은 파랑 워시 전체 밝게, 응원봉은 장면 5](https://ze9um.github.io/showstager-download/img/hero-staff.webp)
-
 한 콘서트의 같은 순간입니다. 빨강은 지금 나가는 큐, 초록은 다음 큐. 콘솔 PC와 휴대폰은 앱을 찍은 화면이고, 송출 화면은 그 큐의 영상과 자막으로 만든 그림입니다.
 
 ## 화면과 쓰는 사람
@@ -65,8 +63,6 @@ PD 앱과 스태프 앱은 설치하지 않습니다. 콘솔 PC와 같은 Wi-Fi�
 
 ![콘솔 PC. 큐 11 「마지막 후렴」이 나가는 중. 위 줄에 넘친 시간](https://ze9um.github.io/showstager-download/img/concert-pc.webp)
 
-![PD 앱. 지금 큐 11 마지막 후렴, 다음 큐 12 전주, 종료 예정이 2분 남짓 초과](https://ze9um.github.io/showstager-download/img/concert-phone.webp)
-
 #### 큐 12가 지나가는 길
 
 콘서트 연결 그림. 콘솔 PC에 PD 앱 연출(객석에서 GO), 스태프 앱 카메라 담당(카메라 1 풀샷), 스태프 앱 응원봉 담당(장면 6 분홍)이 이어지고, 큐 12 2곡 「횡단보도」 전주에서 LED 화면(밤 횡단보도 영상), 스피커(MR 횡단보도), QLab 5(큐 번호), X32 믹서 (시험판)(곡에 맞춘 씬)로 나갑니다.
@@ -86,8 +82,6 @@ PD 앱과 스태프 앱은 설치하지 않습니다. 콘솔 PC와 같은 Wi-Fi�
 
 ![콘솔 PC. 큐 9 「기념사」가 나가는 중이고 큐 10 「축사 1」이 스탠바이](https://ze9um.github.io/showstager-download/img/event-pc.webp)
 
-![의전 담당의 스태프 앱. 다음 큐 10 축사 1, 할 일은 총동문회장 안내](https://ze9um.github.io/showstager-download/img/event-phone.webp)
-
 #### 큐 10이 지나가는 길
 
 기념식·행사 연결 그림. 콘솔 PC에 스태프 앱 의전 담당(총동문회장 안내), 스태프 앱 음향 담당(강단 마이크)이 이어지고, 큐 10 축사 1에서 프로젝터(자막 「총동문회장 축사」), OBS Studio(중계 장면 전환), 백스테이지 모니터(지금 10, 다음 11)로 나갑니다.
@@ -106,8 +100,6 @@ PD 앱과 스태프 앱은 설치하지 않습니다. 콘솔 PC와 같은 Wi-Fi�
 - **OBS로 내보내기**: 영상과 자막을 합친 화면을 보냅니다. 소리는 OBS에 따로 넣습니다.
 
 ![콘솔 PC. 큐 4 「1절」의 가사가 나가는 중이고 큐 5 「후렴」이 스탠바이](https://ze9um.github.io/showstager-download/img/worship-pc.webp)
-
-![화면과 자막 담당의 스태프 앱. 다음 큐 5 후렴의 가사와 배경 영상 이름](https://ze9um.github.io/showstager-download/img/worship-phone.webp)
 
 #### 큐 5가 지나가는 길
 
@@ -149,8 +141,6 @@ PD 앱과 스태프 앱은 설치하지 않습니다. 콘솔 PC와 같은 Wi-Fi�
 
 ![콘솔 PC. 큐 16 「2세트 시작」이 나가는 중. 예비 큐 17, 18을 건너 큐 19가 다음](https://ze9um.github.io/showstager-download/img/sport-pc.webp)
 
-![장내 아나운서의 스태프 앱. 지금 큐 16 2세트 시작, 다음 큐 19 2세트 끝, 할 일은 세트 점수 안내](https://ze9um.github.io/showstager-download/img/sport-phone.webp)
-
 #### 큐 17이 지나가는 길
 
 스포츠 연결 그림. 콘솔 PC에 징글보드 숫자 키 3(경기 버저), 카메라 비디오 입력(네트 클로즈업), 스태프 앱 장내 아나운서(판독 신청 안내)이 이어지고, 큐 17 비디오 판독에서 전광판(카메라 화면과 자막), 스피커(초침 소리, 버저)로 나갑니다.
@@ -169,8 +159,6 @@ PD 앱과 스태프 앱은 설치하지 않습니다. 콘솔 PC와 같은 Wi-Fi�
 - **스위처 (시험판)**: 큐에서 ATEM의 입력을 바꿉니다. 실제 장비는 ATEM Mini Extreme만 확인했습니다.
 
 ![콘솔 PC. 큐 7 「질문 1」이 나가는 중. 위 줄에 종료 예정과 전체 여유](https://ze9um.github.io/showstager-download/img/live-pc.webp)
-
-![카메라 담당의 스태프 앱. 지금 큐 7 질문 1, 다음 큐 8 책장 보기, 할 일은 카메라 3 책장 클로즈업](https://ze9um.github.io/showstager-download/img/live-phone.webp)
 
 #### 큐 8이 지나가는 길
 
@@ -251,9 +239,9 @@ Space로 넘기고 ⇧ Space로 앞 큐로 돌아갑니다. 앞 큐의 소리와
 
 ![접속한 사람. 카메라 담당과 자막 담당의 휴대폰이 「끊김」](https://ze9um.github.io/showstager-download/img/lost.webp)
 
-#### 휴대폰이 끊기면
+#### 장비가 끊기면
 
-콘솔 PC에 누가 끊겼는지 나옵니다. 휴대폰에는 끊기기 전의 큐가 남습니다.
+공연 중에도 다른 모니터나 오디오 장치로 바꿉니다. 나가던 영상과 소리는 하던 자리에서 이어집니다.
 
 #### 앱이 꺼지면
 

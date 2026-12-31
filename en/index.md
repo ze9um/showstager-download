@@ -12,8 +12,6 @@ Free. macOS 15 or later, Apple silicon (M1 or later). Before 1.0, screens and fe
 
 ![PD app. Cue 8 is running, cue 9 is on standby, and a GO 9 button is at the bottom](https://ze9um.github.io/showstager-download/en/img/hero-pd.webp)
 
-![Crew app of the lighting operator. Cue 9 is on standby, with one task for lighting and one for light sticks](https://ze9um.github.io/showstager-download/en/img/hero-staff.webp)
-
 One concert at one moment. Red is the cue now running and green is the next one. The console PC and phones are screenshots of the app. The output screen is a picture made from that cue’s video and caption.
 
 ## Screens and who uses them
@@ -65,8 +63,6 @@ Attach caption, lighting and camera cues to lyrics. Enter the time you must fini
 
 ![Console PC. Cue 11, “Last chorus”, is running. The top bar shows how far over the show is](https://ze9um.github.io/showstager-download/en/img/concert-pc.webp)
 
-![PD app. Cue 11, Last chorus, is running, cue 12, Intro, is next, and the expected end is just over 2 minutes late](https://ze9um.github.io/showstager-download/en/img/concert-phone.webp)
-
 #### How cue 12 plays out
 
 Connection diagram for Concerts. Connected to the console PC: PD app, Director (GO from the house); Crew app, Cameras (Camera 1 full shot); Crew app, Light sticks (Scene 6, pink). At cue 12, “Crosswalk” intro, it sends to: LED wall (Crosswalk video); Speakers (Backing track); QLab 5 (Cue number); X32 mixer (beta) (Scene for the song).
@@ -86,8 +82,6 @@ Lay out the program as cues. Mark items that wait for a guest, and write the run
 
 ![Console PC. Cue 9, the anniversary address, is running and cue 10 is on standby](https://ze9um.github.io/showstager-download/en/img/event-pc.webp)
 
-![Crew app of the protocol officer. Cue 10, Congratulatory address 1, is next, with the task Guide the alumni president](https://ze9um.github.io/showstager-download/en/img/event-phone.webp)
-
 #### How cue 10 plays out
 
 Connection diagram for Ceremonies. Connected to the console PC: Crew app, Protocol (Guide the guest); Crew app, Sound (Lectern mic). At cue 10, Congratulatory address, it sends to: Projector (Speaker’s name caption); OBS Studio (Scene change); Backstage monitor (Now 10, next 11).
@@ -106,8 +100,6 @@ Lay song lyrics over background video. When you create the show in the app, choo
 - **Send to OBS**: Sends video and captions as one picture. Add sound in OBS separately.
 
 ![Console PC. The words of cue 4, verse 1, are on screen and cue 5, the chorus, is on standby](https://ze9um.github.io/showstager-download/en/img/worship-pc.webp)
-
-![Crew app of the screens and captions crew. Cue 5, the chorus, is next, with its words and background video](https://ze9um.github.io/showstager-download/en/img/worship-phone.webp)
 
 #### How cue 5 plays out
 
@@ -149,8 +141,6 @@ Keep moments you can’t predict as reserve cues and start them when they happen
 
 ![Console PC. Cue 16, “Set 2 begins”, is running. Reserve cues 17 and 18 are skipped, so cue 19 is next](https://ze9um.github.io/showstager-download/en/img/sport-pc.webp)
 
-![Crew app of the arena announcer. Cue 16, Set 2 begins, is running, cue 19, End of set 2, is next, with the task Announce set score](https://ze9um.github.io/showstager-download/en/img/sport-phone.webp)
-
 #### How cue 17 plays out
 
 Connection diagram for Sports. Connected to the console PC: Jingle board, Number key 3 (Game buzzer); Camera, Video input (Net close-up); Crew app, Arena announcer (Announce challenge). At cue 17, Video challenge, it sends to: Scoreboard screen (Camera and caption); Speakers (Clock, buzzer).
@@ -169,8 +159,6 @@ Set a time limit for each speaker and watch the time left until your slot ends.
 - **Switcher (beta)**: Change ATEM inputs from a cue. Of real devices, only the ATEM Mini Extreme has been checked.
 
 ![Console PC. Cue 7, question 1, is running. The top bar shows the expected end and the time to spare](https://ze9um.github.io/showstager-download/en/img/live-pc.webp)
-
-![Crew app of the camera operator. Cue 7, Question 1, is running, cue 8, The bookshelf, is next, with the task Camera 3 shelf close-up](https://ze9um.github.io/showstager-download/en/img/live-phone.webp)
 
 #### How cue 8 plays out
 
@@ -251,9 +239,9 @@ Prevents changes to the cue sheet. Play and stop still work.
 
 ![People connected. The phones of the camera and caption crew have dropped off](https://ze9um.github.io/showstager-download/en/img/lost.webp)
 
-#### A phone drops off
+#### A device drops off
 
-The console PC shows who lost connection. The phone keeps showing the last cues it had.
+Move it to another monitor or audio device without stopping the show. Video and audio carry on from where they were.
 
 #### The app quits
 

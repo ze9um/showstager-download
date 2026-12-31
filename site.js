@@ -20,6 +20,9 @@ const fromHash = () => { const a = tabs.find(a => a.hash === location.hash); if 
 if (!fromHash()) show(id(tabs[0]));
 addEventListener("hashchange", fromHash);
 
+/* 작은 화면에서는 묻는 것을 접어 둔다. 스크립트가 꺼져 있으면 펼친 채로 보인다 */
+if (matchMedia("(max-width: 700px)").matches) all(".qa details").forEach(d => { d.open = false; });
+
 if (!/Mac/.test(navigator.platform)) $("#other").hidden = false;
 
 /* 버전은 GitHub의 최신 릴리즈에서 읽는다. 못 읽으면 릴리즈로 가는 링크가 그대로 남는다 */
@@ -31,5 +34,13 @@ fetch("https://api.github.com/repos/ze9um/showstager-download/releases/latest").
 }).catch(() => {});
 /* 받은 별의 수. 500개를 넘으면 적는다 */
 fetch("https://api.github.com/repos/ze9um/showstager-download").then(r => r.ok ? r.json() : null).then(r => { if (r?.stargazers_count > 500) { $("#stars").textContent = r.stargazers_count.toLocaleString(); $("#stars").hidden = false; } }).catch(() => {});
+/* 휴대폰에서는 맥으로 주소를 보낸다: 공유 창, 없으면 복사, 둘 다 안 되면 주소를 글로 보인다 */
+all(".send").forEach(b => b.addEventListener("click", async () => {
+  const url = b.dataset.url, say = b.nextElementSibling;
+  try {
+    if (navigator.share) await navigator.share({ title: "Show Stager", url });
+    else { await navigator.clipboard.writeText(url); say.textContent = b.dataset.sent; }
+  } catch (e) { if (e.name !== "AbortError") say.nextElementSibling.style.display = "block"; }
+}));
 /* 받기를 누르면 처음 여는 방법이 보이게 한다. 막힌 뒤에는 앱이 알려 줄 수 없다 */
 all('a[href$=".dmg"]').forEach(a => a.addEventListener("click", () => setTimeout(() => $(".steps").scrollIntoView({ block: "start" }), 300)));
