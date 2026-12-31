@@ -1,0 +1,6 @@
+# 검색 로봇은 도메인 뿌리의 robots.txt만 읽는다. 지금 주소(ze9um.github.io/showstager-download/)에서는 이 파일이 쓰이지 않고,
+# 따로 도메인을 붙이면 쓰인다. 그때까지 사이트맵은 검색 도구에 직접 등록한다.
+User-agent: *
+Allow: /
+
+Sitemap: https://ze9um.github.io/showstager-download/sitemap.xml

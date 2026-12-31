@@ -1,0 +1,23 @@
+# Show Stager
+
+> Build cue sheets for theatre, concerts, worship, ceremonies, awards, sports and broadcast, and press GO to play audio, video and captions from a Mac. The PD and crew follow the same cues in a phone browser. Free until version 1.0.
+
+- Runs on: Mac with Apple silicon (M1 or later), macOS 15 or later. Not for Intel Macs or Windows
+- Phone apps: open in a browser on the same Wi-Fi, nothing to install
+- Price: free until version 1.0, no account
+- Languages: English, Korean
+
+## Pages
+
+- [Overview, show types, specs, install and FAQ (English, Markdown)](https://ze9um.github.io/showstager-download/en/index.md)
+- [소개, 공연 유형, 사양, 설치, 자주 묻는 것 (한국어, Markdown)](https://ze9um.github.io/showstager-download/index.md)
+- [English page](https://ze9um.github.io/showstager-download/en/)
+- [한국어 페이지](https://ze9um.github.io/showstager-download/)
+
+## Download
+
+- [Latest version number and date (JSON)](https://github.com/ze9um/showstager-download/releases/latest/download/showstager.json)
+- [Installer (dmg)](https://github.com/ze9um/showstager-download/releases/latest/download/showstager-mac-arm64.dmg)
+- [Install script for Terminal](https://ze9um.github.io/showstager-download/install.sh)
+- [Release notes](https://github.com/ze9um/showstager-download/releases)
+- [Source of the bundled mpv and FFmpeg, GPL version 3 or later](https://github.com/ze9um/showstager-download/releases/tag/mpv-0.42.0-source)
